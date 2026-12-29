@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="description" content="Lacumexple – run your own roadside gas station: pump fuel, set prices and grow your business.">
+    <meta name="theme-color" content="#1C2230">
+    <title>Lacumexple</title>
+    <link rel="icon" type="image/png" href="assets/pic/icon.png">
+    <link rel="apple-touch-icon" href="assets/pic/icon.png">
+    <link rel="stylesheet" href="assets/style/style.css">
+</head>
+<body>
+
+<div id="app">
+  <header>
+    <div class="hud">
+      <button class="menu-btn" data-act="menu" id="menuBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="cash"><small data-t="cash"></small><div class="money" id="money">0 €</div></div>
+      <div class="rate"><b>★</b><span id="rating">3,5</span></div>
+      <div class="clock"><b id="dayLbl"></b><span id="clock">06:00</span></div>
+    </div>
+    <div class="daybar"><i id="daybar"></i></div>
+  </header>
+  <div id="toasts" aria-live="polite"></div>
+
+  <main class="screens" id="screens">
+    <section class="screen scene-sign" id="s0">
+      <div class="stage">
+        <div class="bgart" id="bgArt"></div>
+        <div>
+          <div class="sign">
+            <div class="sign-head" id="signName">LACUMEXPLE</div>
+            <div class="sign-panel" id="signRows"></div>
+            <div class="sign-foot" data-t="signFoot"></div>
+          </div>
+          <div class="legs"><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="road-line"></div>
+      <div class="pad">
+        <div class="card">
+          <div class="title"><span data-t="priceTitle"></span><small data-t="perLiter"></small></div>
+          <table class="ptable"><thead id="pthead"></thead><tbody id="ptable"></tbody></table>
+          <div id="anaBox"></div>
+        </div>
+        <div class="card">
+          <div class="title"><span data-t="ratingTitle"></span><small data-t="ratingHint"></small></div>
+          <div id="ratingBox"></div>
+        </div>
+        <div class="card">
+          <div class="title"><span data-t="newsTitle"></span><small id="newsWeek"></small></div>
+          <ul class="news-list" id="newsList"></ul>
+          <button class="btn alt" data-act="paper-open" data-t="paperRead"></button>
+        </div>
+        <div class="card">
+          <div class="title"><span data-t="trafficTitle"></span><small id="trafficLvl"></small></div>
+          <div class="traffic" id="traffic"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="s1">
+      <div class="float-layer" id="fl1"></div>
+      <div class="pad">
+        <div class="tanks" id="tanks"></div>
+        <div class="canopy" data-t="canopy"></div>
+        <div class="pumps" id="pumps"></div>
+        <div class="card" id="washCard" hidden></div>
+        <p class="hint" id="pumpHint"></p>
+      </div>
+    </section>
+
+    <section class="screen" id="s2">
+      <div class="float-layer" id="fl2"></div>
+      <div class="pad">
+        <div class="card shop-closed" id="shopClosed" hidden></div>
+        <div id="shopOpen" style="display:contents">
+        <div class="title"><span data-t="counterTitle"></span><small id="queueLbl"></small></div>
+        <div class="card" id="counter"></div>
+        <div class="title"><span data-t="shelves"></span><small data-t="shelvesHint"></small></div>
+        <div class="shelves" id="shelves"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="s3">
+      <div class="pad">
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div id="office"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="nav"></nav>
+
+  <div class="intro" id="intro" hidden>
+    <div class="card tut" id="tutBody"></div>
+  </div>
+
+  <div class="paper-wrap" id="paper" hidden><div class="paper" id="paperBody"></div></div>
+  <div class="paper-wrap rc-wrap" id="rc" hidden><div class="receipt" id="rcBody"></div></div>
+  <div class="story-wrap" id="story" hidden><div class="story" id="storyBody"></div></div>
+  <div class="bank-wrap" id="bank" hidden><div class="bank" id="bankBody"></div></div>
+
+  <div class="priv-wrap" id="privFirst" hidden>
+    <div class="logo"><h1>LACUMEXPLE</h1><div class="led-strip"><span>PRIVACY</span><span class="led" style="font-size:26px">0 DATA</span></div></div>
+    <div class="priv-card" id="privFirstBody"></div>
+  </div>
+  <div class="menu" id="menu">
+    <div class="logo">
+      <h1>LACUMEXPLE</h1>
+      <div class="led-strip"><span id="logoName">SUPER E10</span><span class="led" id="logoLed">0,09</span></div>
+    </div>
+    <p class="tagline" data-t="tagline"></p>
+    <div class="mpanel" id="mpanel"></div>
+    <div class="ver">beta v25.0.9</div>
+  </div>
+</div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/game.js"></script>
+</body>
+</html>
